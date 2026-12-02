@@ -24,10 +24,7 @@ copilot plugin install peliqan@peliqan
 
 **VS Code (GitHub Copilot):** turn on `chat.plugins.enabled` in settings, then run **Chat: Install Plugin from Source** from the Command Palette and enter `Peliqan-io/skills`. To have it show up under **Browse** instead, add `"chat.plugins.marketplaces": ["Peliqan-io/skills"]` to your settings. Use the chat in Agent mode: in Ask mode Copilot doesn't use skills or MCP tools.
 
-**Microsoft Copilot (Microsoft 365):** not supported yet. The MCP server works there (set it up in Copilot Studio, see the [help docs](https://help.peliqan.io/low-code-python-data-apps/by-protocol-rest-webhooks-mqtt/mcp-model-context-protocol/peliqan-mcp-server)), but the skills don't work as they are:
-
-- Each skill is uploaded and kept on its own, so audit, support and connection-health can't read the build skills' rules they rely on.
-- Scripts run in a sandbox without network or extra packages, so peliqan-sync's offline tests that need `duckdb` can't run.
+For Microsoft Copilot, see [Microsoft Copilot (Microsoft 365)](#microsoft-copilot-microsoft-365) below.
 
 Copilot reads the same plugin as Claude: the manifest in `.claude-plugin/`, the skills in `skills/` and the MCP server in `.mcp.json`. Nothing extra to set up.
 
@@ -61,6 +58,24 @@ cp -R peliqan-skills/skills/* ~/.copilot/skills/
 ```
 
 Then add the Peliqan MCP server as an HTTP server with URL `https://mcp.eu.peliqan.io/mcp`: with `/mcp add` in Copilot CLI, or **MCP: Add Server** in VS Code. To update, pull the repo and copy the skills again.
+
+## Microsoft Copilot (Microsoft 365)
+
+Beta. Microsoft Copilot keeps every uploaded skill on its own, while audit, support and connection-health read files from the other skills. So for Microsoft Copilot all skills come as **one** skill, `peliqan`, in a single zip.
+
+1. Set up an agent with the Peliqan MCP server in Copilot Studio, as in the [help docs](https://help.peliqan.io/low-code-python-data-apps/by-protocol-rest-webhooks-mqtt/mcp-model-context-protocol/peliqan-mcp-server) (Tool → MCP Server, OAuth 2.0, dynamic discovery).
+2. Download [peliqan-microsoft-copilot.zip](https://github.com/Peliqan-io/skills/releases/download/microsoft-copilot/peliqan-microsoft-copilot.zip). Don't unzip it.
+3. In the same agent, add a skill and upload the zip as a package.
+4. Publish the agent to Copilot Chat, then check it as below.
+
+The zip is rebuilt automatically on every change to the skills. To update, upload the new zip in place of the old one.
+
+What to keep in mind:
+
+- **Use the agent, not plain Copilot Chat.** The skill and the MCP server only exist in the agent you added them to.
+- **No slash commands.** Describe what you want; the agent picks the right part of the skill.
+- **Scripts run in a sandbox** without network or extra packages. A check that can't run there (such as the sync worker's DuckDB test) is reported as not run, never as passed. For building sync workers, Claude Code or GitHub Copilot is the better fit.
+- **Your Microsoft 365 admin** may need to allow Copilot Studio authors and custom connectors; see the troubleshooting part of the help docs.
 
 ## Check that it works
 

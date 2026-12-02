@@ -49,7 +49,7 @@ copilot plugin install peliqan@peliqan
 
 **VS Code (GitHub Copilot):** turn on `chat.plugins.enabled` in settings, then run **Chat: Install Plugin from Source** from the Command Palette and enter `Peliqan-io/skills`.
 
-**Microsoft Copilot (Microsoft 365):** the skills aren't supported there yet. You can connect the Peliqan MCP server in Copilot Studio ([help docs](https://help.peliqan.io/low-code-python-data-apps/by-protocol-rest-webhooks-mqtt/mcp-model-context-protocol/peliqan-mcp-server)), but Microsoft Copilot keeps each skill separate, and audit, support and connection-health need files from the other skills.
+**Microsoft Copilot (Microsoft 365)** <img src="https://img.shields.io/badge/beta-ED7D2B?style=flat" alt="Beta">: in a Copilot Studio agent, add the Peliqan MCP server and upload [peliqan-microsoft-copilot.zip](https://github.com/Peliqan-io/skills/releases/download/microsoft-copilot/peliqan-microsoft-copilot.zip) as a skill. Step by step, and what works differently there: [INSTALL.md](INSTALL.md#microsoft-copilot-microsoft-365).
 
 One plugin gives you every skill and the Peliqan MCP server. The first time a skill uses the MCP, you sign in with your Peliqan account.
 
@@ -84,6 +84,7 @@ Every framework follows the same lifecycle. Each framework has its own build ski
 INSTALL.md                   # other install setups
 .claude-plugin/              # plugin manifest: one install for everything (Claude and Copilot)
 .mcp.json                    # bundles the Peliqan MCP server
+microsoft-copilot/           # all skills as one skill for Microsoft Copilot; a GitHub Action builds the zip
 docs/
 ├── README.md                # how the docs are organised, diagram style
 ├── images/                  # logo and shared diagrams
