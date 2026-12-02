@@ -1,0 +1,26 @@
+name: Microsoft Copilot package
+
+# Rebuilds peliqan-microsoft-copilot.zip on every change to the skills, and
+# keeps it at one fixed download link (release "microsoft-copilot").
+on:
+  push:
+    branches: [main]
+    paths: ["skills/**", "microsoft-copilot/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 microsoft-copilot/build.py dist/peliqan-microsoft-copilot.zip
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view microsoft-copilot >/dev/null 2>&1 || gh release create microsoft-copilot \
+            --title "Microsoft Copilot package" \
+            --notes "Upload peliqan-microsoft-copilot.zip as a skill to your Copilot Studio agent. See INSTALL.md. Rebuilt on every change to the skills."
+          gh release upload microsoft-copilot dist/peliqan-microsoft-copilot.zip --clobber
