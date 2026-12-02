@@ -16,6 +16,7 @@
 <p align="center">
   <a href="https://peliqan.io"><img src="https://img.shields.io/badge/Peliqan-data%20platform-ED7D2B?style=flat&labelColor=383838" alt="Peliqan data platform"></a>
   <img src="https://img.shields.io/badge/Claude-Code%20%7C%20claude.ai-ED7D2B?style=flat&labelColor=383838" alt="Works with Claude Code and claude.ai">
+  <img src="https://img.shields.io/badge/GitHub%20Copilot-CLI%20%7C%20VS%20Code-ED7D2B?style=flat&labelColor=383838" alt="Works with GitHub Copilot CLI and VS Code">
   <img src="https://img.shields.io/badge/MCP-mcp.eu.peliqan.io-ED7D2B?style=flat&labelColor=383838" alt="Peliqan MCP server">
 </p>
 
@@ -39,6 +40,15 @@ Peliqan Skills teach AI agents how to work on your [Peliqan](https://peliqan.io)
 /plugin install peliqan@peliqan
 ```
 
+**GitHub Copilot CLI:**
+
+```bash
+copilot plugin marketplace add Peliqan-io/skills
+copilot plugin install peliqan@peliqan
+```
+
+**VS Code (GitHub Copilot):** turn on `chat.plugins.enabled` in settings, then run **Chat: Install Plugin from Source** from the Command Palette and enter `Peliqan-io/skills`.
+
 One plugin gives you every skill and the Peliqan MCP server. The first time a skill uses the MCP, you sign in with your Peliqan account.
 
 No plugins, the MCP server by hand, or checking that it works: see [INSTALL.md](INSTALL.md).
@@ -56,7 +66,7 @@ Proven patterns for what you build on Peliqan: one build skill per framework, pl
 | [`peliqan-connection-health`](skills/peliqan-connection-health) | `/peliqan:peliqan-connection-health` | **Health** check of every connection in your account, or in all your sub-accounts: is it running, is its data right. Builds a health dashboard and proposes a fix per cause. Changes nothing without your go-ahead. | |
 | [`peliqan-help`](skills/peliqan-help) | `/peliqan:peliqan-help` | Quick reference for all of the above. | |
 
-One install gives you all of them. The commands above are the plugin form; with a manual install or on claude.ai they are `/peliqan-sync` and so on. You don't have to remember them either: describe what you want ("rebuild this Power BI report", "is our order sync ready to go live?", "the pipeline failed last night") and the AI picks the right skill.
+One install gives you all of them. The commands above are the Claude Code plugin form; with a manual install or on claude.ai they are `/peliqan-sync` and so on. You don't have to remember them either: describe what you want ("rebuild this Power BI report", "is our order sync ready to go live?", "the pipeline failed last night") and the AI picks the right skill.
 
 ## How they fit together
 
@@ -70,7 +80,7 @@ Every framework follows the same lifecycle. Each framework has its own build ski
 
 ```
 INSTALL.md                   # other install setups
-.claude-plugin/              # plugin manifest: one install for everything
+.claude-plugin/              # plugin manifest: one install for everything (Claude and Copilot)
 .mcp.json                    # bundles the Peliqan MCP server
 docs/
 ├── README.md                # how the docs are organised, diagram style
