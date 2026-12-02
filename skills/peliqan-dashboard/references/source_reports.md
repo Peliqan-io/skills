@@ -47,6 +47,58 @@ No full PBIX? A handful of DAX measures pasted in chat, or screenshots of
 specific visuals, are enough to verify the calculations those visuals depend
 on. Verify what you can, and list the rest as assumptions.
 
+## Getting the whole Power BI model at once
+
+Pasting measures one by one is slow and easy to get incomplete. If the user
+has Power BI Desktop, ask them to run four read-only DAX queries instead.
+Together they describe the full data model in a form you can read directly.
+
+| Query | What it gives you | Use it for |
+|---|---|---|
+| `EVALUATE INFO.VIEW.MEASURES()` | Every measure with its full formula and format string | The literal DAX for each measure (step 3); the number format to match (`dashboard_build_gotchas.md`, number formatting) |
+| `EVALUATE INFO.VIEW.COLUMNS()` | Every column, its source column and data type, and the formula of each calculated column | Friendly name vs. real column; calculated columns with the same name in different tables (`formula_translation.md` §2) |
+| `EVALUATE INFO.VIEW.RELATIONSHIPS()` | How tables join: columns, cardinality, filter direction, active or not | The join path and which field filters what (`formula_translation.md` §9, §11) |
+| `EVALUATE INFO.VIEW.TABLES()` | Every table in the model | A table inventory to compare with the warehouse |
+
+For a large model, ask for the counts first, so you know how much is coming:
+
+```dax
+EVALUATE
+ROW(
+    "Tables", COUNTROWS(INFO.VIEW.TABLES()),
+    "Columns", COUNTROWS(INFO.VIEW.COLUMNS()),
+    "Measures", COUNTROWS(INFO.VIEW.MEASURES()),
+    "Relationships", COUNTROWS(INFO.VIEW.RELATIONSHIPS())
+)
+```
+
+### Steps to give the user
+
+1. Open the report in Power BI Desktop. A copy of the PBIX is fine and
+   avoids saving anything by accident.
+2. Open **DAX query view** (left sidebar).
+3. Paste one query, click **Run**, copy the result table and paste it in
+   the chat. Repeat for each query.
+4. Close without saving.
+
+### Safety
+
+- The queries are read-only: they describe the model and change nothing.
+  They return names and formulas, not business data.
+- You never run them yourself. The user runs them on their own machine and
+  decides what to share.
+- Ask the user to glance over the results before pasting: table names,
+  measure names or comments in formulas can contain client details.
+
+### Limits
+
+- This is the data model only, not the visuals. Which visual uses which
+  field still comes from the `Report/Layout` JSON and screenshots (above).
+- It needs the model itself. A thin report connected live to a shared model
+  has no model inside it: ask for the shared model, or its owner.
+- It needs a recent Power BI Desktop with DAX query view. If a query fails
+  or the user has no Desktop, fall back to pasting measures by hand.
+
 ## Other BI tools
 
 The same three questions apply to any source tool. Answer them with its own
