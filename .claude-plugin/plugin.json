@@ -1,6 +1,6 @@
 {
   "name": "peliqan",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Build, audit and support Peliqan syncs and dashboards with AI, and check the health of every connection, on the patterns the Peliqan team runs in production.",
   "author": {
     "name": "Peliqan",
