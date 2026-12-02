@@ -49,6 +49,8 @@ copilot plugin install peliqan@peliqan
 
 **VS Code (GitHub Copilot):** turn on `chat.plugins.enabled` in settings, then run **Chat: Install Plugin from Source** from the Command Palette and enter `Peliqan-io/skills`.
 
+**Microsoft Copilot (Microsoft 365):** the skills aren't supported there yet. You can connect the Peliqan MCP server in Copilot Studio ([help docs](https://help.peliqan.io/low-code-python-data-apps/by-protocol-rest-webhooks-mqtt/mcp-model-context-protocol/peliqan-mcp-server)), but Microsoft Copilot keeps each skill separate, and audit, support and connection-health need files from the other skills.
+
 One plugin gives you every skill and the Peliqan MCP server. The first time a skill uses the MCP, you sign in with your Peliqan account.
 
 No plugins, the MCP server by hand, or checking that it works: see [INSTALL.md](INSTALL.md).

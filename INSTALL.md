@@ -22,7 +22,12 @@ copilot plugin marketplace add Peliqan-io/skills
 copilot plugin install peliqan@peliqan
 ```
 
-**VS Code (GitHub Copilot):** turn on `chat.plugins.enabled` in settings, then run **Chat: Install Plugin from Source** from the Command Palette and enter `Peliqan-io/skills`. To have it show up under **Browse** instead, add `"chat.plugins.marketplaces": ["Peliqan-io/skills"]` to your settings.
+**VS Code (GitHub Copilot):** turn on `chat.plugins.enabled` in settings, then run **Chat: Install Plugin from Source** from the Command Palette and enter `Peliqan-io/skills`. To have it show up under **Browse** instead, add `"chat.plugins.marketplaces": ["Peliqan-io/skills"]` to your settings. Use the chat in Agent mode: in Ask mode Copilot doesn't use skills or MCP tools.
+
+**Microsoft Copilot (Microsoft 365):** not supported yet. The MCP server works there (set it up in Copilot Studio, see the [help docs](https://help.peliqan.io/low-code-python-data-apps/by-protocol-rest-webhooks-mqtt/mcp-model-context-protocol/peliqan-mcp-server)), but the skills don't work as they are:
+
+- Each skill is uploaded and kept on its own, so audit, support and connection-health can't read the build skills' rules they rely on.
+- Scripts run in a sandbox without network or extra packages, so peliqan-sync's offline tests that need `duckdb` can't run.
 
 Copilot reads the same plugin as Claude: the manifest in `.claude-plugin/`, the skills in `skills/` and the MCP server in `.mcp.json`. Nothing extra to set up.
 
