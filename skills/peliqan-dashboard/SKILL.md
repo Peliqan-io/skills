@@ -73,7 +73,8 @@ kitchen analogy for non-technical readers, and a safe schema-rename procedure.
   `references/visual_replication.md`.
 - **From scratch or on existing tables:** ask what the dashboard is for,
   which KPIs and visuals the user wants, and how each KPI is defined. Don't
-  guess visuals or definitions.
+  guess visuals or definitions. Follow `references/planning_new_dashboard.md`
+  and get the plan approved before building.
 
 ### 3. Pin down each formula
 
