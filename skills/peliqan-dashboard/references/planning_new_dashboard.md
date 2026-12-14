@@ -54,17 +54,8 @@ later, update the plan first, then the dashboard. For a very small dashboard
 These are defaults for a new dashboard, not bans. If the user asks for a
 specific visual, or a rebuilt report has one, use that.
 
-**Charts.** Prefer the clear option:
-
-| Avoid | Use instead |
-|---|---|
-| 3D charts | Flat 2D charts |
-| A pie chart with more than 5 slices | A sorted bar chart |
-| Bars that don't start at zero | Bars from zero |
-| Two y-axes on one chart | Two charts, one above the other |
-| A gauge for a single number | A KPI card, with a trend or target if useful (the gauge pattern in `streamlit_patterns.md` when the user asks for one) |
-| Many visuals on the first view | A few KPIs and two to four charts; detail below |
-| Meaning shown by red and green only | Colour plus a label, icon or sign |
+**Charts.** Keep the first view simple: a few KPIs and two to four charts,
+with detail below.
 
 **Tables and matrices.**
 
