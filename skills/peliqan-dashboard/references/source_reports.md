@@ -23,7 +23,9 @@ surface before committing to a build plan.
 - **`Report/Layout` JSON** (inside the PBIX archive): which fields each visual
   is bound to and what type of visual it is (card, slicer, matrix, gauge…).
 - **The data model's DAX measures.** If the PBIX can't be read, ask the user
-  to paste each measure from Power BI's Modeling / Measures view.
+  to run the queries in "Getting the whole Power BI model at once" (below).
+  If they only want one visual rebuilt, or would rather not share the whole
+  model, they can paste just those measures from the Modeling / Measures view.
 - **Friendly names vs. real columns.** Names shown in the Power BI model often
   differ from the actual column names in the source tables. Confirm each
   mapping explicitly; never match on similarity.
@@ -46,6 +48,61 @@ doesn't match what the layout JSON implied.
 No full PBIX? A handful of DAX measures pasted in chat, or screenshots of
 specific visuals, are enough to verify the calculations those visuals depend
 on. Verify what you can, and list the rest as assumptions.
+
+## Getting the whole Power BI model at once
+
+Pasting measures one by one is slow and easy to get incomplete. If the user
+has Power BI Desktop, ask them to run four read-only DAX queries instead.
+Together they describe the full data model in a form you can read directly.
+
+| Query | What it gives you | Use it for |
+|---|---|---|
+| `EVALUATE INFO.VIEW.MEASURES()` | Every measure with its full formula and format string | The literal DAX for each measure (step 3); the number format to match (`dashboard_build_gotchas.md`, number formatting) |
+| `EVALUATE INFO.VIEW.COLUMNS()` | Every column, its source column and data type, and the formula of each calculated column | Friendly name vs. real column; calculated columns with the same name in different tables (`formula_translation.md` §2) |
+| `EVALUATE INFO.VIEW.RELATIONSHIPS()` | How tables join: columns, cardinality, filter direction, active or not | The join path and which field filters what (`formula_translation.md` §9, §11) |
+| `EVALUATE INFO.VIEW.TABLES()` | Every table in the model | A table inventory to compare with the warehouse |
+
+Column names from `INFO.VIEW.COLUMNS()` are the names after Power Query, not
+the real warehouse columns. Always check the mapping against the warehouse
+schema.
+
+Optional, for a large model: ask for the counts first. They show how much is
+coming, and whether every row arrived when results are pasted in batches or
+get cut off while copying.
+
+```dax
+EVALUATE
+ROW(
+    "Tables", COUNTROWS(INFO.VIEW.TABLES()),
+    "Columns", COUNTROWS(INFO.VIEW.COLUMNS()),
+    "Measures", COUNTROWS(INFO.VIEW.MEASURES()),
+    "Relationships", COUNTROWS(INFO.VIEW.RELATIONSHIPS())
+)
+```
+
+### Steps to give the user
+
+1. Open the report in Power BI Desktop. A copy of the PBIX is fine and
+   avoids saving anything by accident.
+2. Open **DAX query view** (left sidebar).
+3. Paste one query, click **Run**, copy the result table and paste it in
+   the chat. Repeat for each query.
+4. Close without saving.
+
+### Safety
+
+The user runs the queries on their own machine. You never run them yourself.
+Ask the user to check the results for client names and confidential
+information before sharing.
+
+### Limits
+
+- This is the data model only, not the visuals. Which visual uses which
+  field still comes from the `Report/Layout` JSON and screenshots (above).
+- It needs the model itself. A thin report connected live to a shared model
+  has no model inside it: ask for the shared model, or its owner.
+- It needs a recent Power BI Desktop with DAX query view. If a query fails
+  or the user has no Desktop, fall back to pasting measures by hand.
 
 ## Other BI tools
 
