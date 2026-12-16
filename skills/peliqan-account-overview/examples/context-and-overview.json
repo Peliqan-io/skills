@@ -1,0 +1,61 @@
+{
+  "lang": "en",
+  "title": "Acme Outdoor: webshop and accounting in one data warehouse",
+  "lede": "<strong>Example with an invented company.</strong> The smallest complete overview: Context and Overview only, with arrows drawn automatically.",
+  "footer": "Acme Outdoor (invented example) · Peliqan account overview · December 2026",
+  "views": {
+    "context": {
+      "level": 1,
+      "title": "The account in its surroundings",
+      "intro": "Left: the systems the account reads. Right: who uses the data.",
+      "src": "Peliqan account (connections, warehouse tables), read on 2 Dec 2026.",
+      "foot": "Who else reads the data warehouse is not known and is left out.",
+      "bounds": [
+        {"x": 40, "y": 100, "w": 290, "h": 470, "l": "Sources", "tone": "src"},
+        {"x": 440, "y": 100, "w": 330, "h": 470, "l": "Peliqan account", "tone": "peliqan"},
+        {"x": 870, "y": 100, "w": 290, "h": 470, "l": "Consumers", "tone": "cons"}
+      ],
+      "nodes": [
+        {"id": "shop", "kind": "ext", "x": 60, "y": 130, "w": 250, "h": 120, "t": "Shopify", "k": "External system · webshop", "d": "Orders, customers and products."},
+        {"id": "exact", "kind": "ext", "x": 60, "y": 410, "w": 250, "h": 120, "t": "Exact Online", "k": "External system · accounting", "d": "Invoices and ledger entries."},
+        {"id": "sys", "kind": "focus", "x": 460, "y": 250, "w": 290, "h": 180, "t": "Data warehouse for reporting", "k": "Peliqan account · EU region", "d": "Loads the webshop and the accounting data and prepares them for reporting.", "zoom": "overview"},
+        {"id": "pbi", "kind": "ext", "x": 890, "y": 280, "w": 250, "h": 120, "t": "Power BI", "k": "External system · reporting", "d": "Finance dashboards."}
+      ],
+      "edges": [
+        {"from": "shop", "to": "sys", "l": "reads"},
+        {"from": "exact", "to": "sys", "l": "reads"},
+        {"from": "pbi", "to": "sys", "l": "reads report data"}
+      ]
+    },
+    "overview": {
+      "level": 2,
+      "title": "What runs in the account",
+      "intro": "Left: sources. Middle: the Peliqan account, with its connections and the data warehouse. Right: who uses the data.",
+      "src": "Peliqan account (connections, schedules, warehouse tables), read on 2 Dec 2026.",
+      "bounds": [
+        {"x": 2, "y": 110, "w": 171, "h": 470, "l": "Sources", "tone": "src"},
+        {"x": 185, "y": 110, "w": 705, "h": 470, "l": "Peliqan account · EU region", "tone": "peliqan"},
+        {"x": 200, "y": 145, "w": 212, "h": 350, "l": "Connections", "tone": "sub"},
+        {"x": 440, "y": 145, "w": 437, "h": 350, "l": "Data warehouse", "tone": "sub"},
+        {"x": 905, "y": 110, "w": 280, "h": 470, "l": "Consumers", "tone": "cons"}
+      ],
+      "nodes": [
+        {"id": "shop", "kind": "ext", "x": 10, "y": 175, "w": 155, "h": 140, "t": "Shopify", "k": "External system · webshop", "d": "Orders, customers and products."},
+        {"id": "exact", "kind": "ext", "x": 10, "y": 340, "w": 155, "h": 140, "t": "Exact Online", "k": "External system · accounting", "d": "Invoices and ledger entries."},
+        {"id": "scon", "kind": "container", "x": 215, "y": 175, "w": 182, "h": 140, "t": "Shopify connection", "k": "Connection · Shopify", "d": "Pipeline runs every hour."},
+        {"id": "econ", "kind": "container", "x": 215, "y": 340, "w": 182, "h": 140, "t": "Exact Online connection", "k": "Connection · Exact Online", "d": "Pipeline runs every night at 02:00."},
+        {"id": "pipe", "kind": "store", "x": 458, "y": 175, "w": 180, "h": 305, "t": "Pipeline tables", "k": "Data store · schemas shopify, exact_online", "d": "One table per object, kept up to date by the connections."},
+        {"id": "rep", "kind": "store", "x": 682, "y": 175, "w": 180, "h": 305, "t": "Reporting views", "k": "Data store · schema reporting", "d": "SQL views that join orders to invoices: revenue and margin per day."},
+        {"id": "pbi", "kind": "ext", "x": 925, "y": 255, "w": 245, "h": 145, "t": "Power BI", "k": "External system · BI reports", "d": "Finance dashboards on the reporting views."}
+      ],
+      "edges": [
+        {"from": "shop", "to": "scon", "l": "API", "y": 245},
+        {"from": "exact", "to": "econ", "l": "API", "y": 410},
+        {"from": "scon", "to": "pipe", "l": "ELT", "y": 245, "dashed": true},
+        {"from": "econ", "to": "pipe", "l": "ELT", "y": 410, "dashed": true},
+        {"from": "pipe", "to": "rep", "l": "SQL", "y": 327},
+        {"from": "pbi", "to": "rep", "l": "reads", "y": 327}
+      ]
+    }
+  }
+}

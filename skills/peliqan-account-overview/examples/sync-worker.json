@@ -1,0 +1,107 @@
+{
+  "lang": "en",
+  "title": "Acme Outdoor: Odoo and HubSpot in sync",
+  "lede": "<strong>Example with an invented company.</strong> One sync worker keeps the ERP and the CRM in step, in both directions. Click a block marked <strong>Zoom in</strong> to see what is inside; the path below or your browser's back button takes you up again.",
+  "footer": "Acme Outdoor (invented example) · Peliqan account overview · December 2026",
+  "canvas": {"w": 1200, "h": 680},
+  "here": {"worker": "wrk"},
+  "kind3": {"worker": "a data app in the Peliqan account"},
+  "views": {
+    "context": {
+      "level": 1,
+      "title": "The account in its surroundings",
+      "intro": "Left: the two systems the sync reads changes from and writes back to. Right: who uses the data.",
+      "src": "Peliqan account (connections, data apps), read on 2 Dec 2026.",
+      "foot": "Who else reads the data warehouse is not known and is left out.",
+      "bounds": [
+        {"x": 40, "y": 100, "w": 290, "h": 470, "l": "Sources", "tone": "src"},
+        {"x": 440, "y": 100, "w": 330, "h": 470, "l": "Peliqan account", "tone": "peliqan"},
+        {"x": 870, "y": 100, "w": 290, "h": 470, "l": "Consumers", "tone": "cons"}
+      ],
+      "nodes": [
+        {"id": "odoo", "kind": "ext", "x": 60, "y": 130, "w": 250, "h": 120, "t": "Odoo", "k": "External system · ERP", "d": "Master for customers, products and sales orders."},
+        {"id": "hs", "kind": "ext", "x": 60, "y": 410, "w": 250, "h": 120, "t": "HubSpot", "k": "External system · CRM", "d": "Used by sales and support."},
+        {"id": "sys", "kind": "focus", "x": 460, "y": 250, "w": 290, "h": 180, "t": "Sync and data warehouse", "k": "Peliqan account · EU region", "d": "Keeps Odoo and HubSpot in sync and loads both into the data warehouse.", "zoom": "overview"},
+        {"id": "pbi", "kind": "ext", "x": 890, "y": 280, "w": 250, "h": 120, "t": "Power BI", "k": "External system · reporting", "d": "Reads the data warehouse."}
+      ],
+      "edges": [
+        {"p": [[460, 300], [385, 300], [385, 190], [314, 190]], "l": "reads + writes", "lp": [385, 178], "both": true},
+        {"p": [[460, 390], [385, 390], [385, 470], [314, 470]], "l": "reads + writes", "lp": [385, 492], "both": true},
+        {"from": "pbi", "to": "sys", "l": "reads report data"}
+      ]
+    },
+    "overview": {
+      "level": 2,
+      "title": "What runs in the account",
+      "intro": "Left: sources. Middle: the Peliqan account, with its connections, the sync worker and the data warehouse. Right: who uses the data.",
+      "src": "Peliqan account (connections, data apps, schedules, warehouse tables), read on 2 Dec 2026.",
+      "bounds": [
+        {"x": 2, "y": 110, "w": 171, "h": 470, "l": "Sources", "tone": "src"},
+        {"x": 185, "y": 110, "w": 705, "h": 470, "l": "Peliqan account · EU region", "tone": "peliqan"},
+        {"x": 200, "y": 145, "w": 212, "h": 350, "l": "Connections", "tone": "sub"},
+        {"x": 667, "y": 145, "w": 210, "h": 350, "l": "Data warehouse", "tone": "sub"},
+        {"x": 905, "y": 110, "w": 280, "h": 470, "l": "Consumers", "tone": "cons"}
+      ],
+      "nodes": [
+        {"id": "odoo", "kind": "ext", "x": 10, "y": 175, "w": 155, "h": 140, "t": "Odoo", "k": "External system · ERP", "d": "Read and written through its API."},
+        {"id": "hs", "kind": "ext", "x": 10, "y": 340, "w": 155, "h": 140, "t": "HubSpot", "k": "External system · CRM", "d": "Read and written through its API."},
+        {"id": "ocon", "kind": "container", "x": 215, "y": 175, "w": 182, "h": 140, "t": "Odoo connection", "k": "Connection · Odoo", "d": "API calls for the syncs, and a pipeline into the data warehouse."},
+        {"id": "hcon", "kind": "container", "x": 215, "y": 340, "w": 182, "h": 140, "t": "HubSpot connection", "k": "Connection · HubSpot", "d": "API calls for the syncs, and a pipeline into the data warehouse."},
+        {"id": "wrk", "kind": "container", "x": 450, "y": 195, "w": 185, "h": 245, "t": "Sync worker odoo_hubspot", "k": "Data app · every 15 min", "d": "One data app for the system pair: five syncs, both directions.", "zoom": "worker"},
+        {"id": "adm", "kind": "store", "x": 682, "y": 175, "w": 180, "h": 130, "t": "Worker state", "k": "Data store · link table, run log", "d": "Maps Odoo ids to HubSpot ids."},
+        {"id": "sql", "kind": "store", "x": 682, "y": 340, "w": 180, "h": 140, "t": "Pipeline tables", "k": "Data store · schemas odoo, hubspot", "d": "Loaded by the two connections."},
+        {"id": "mon", "kind": "container", "x": 925, "y": 175, "w": 245, "h": 130, "t": "Sync monitor", "k": "Data app · Streamlit", "d": "Monitor views: status, errors and replay."},
+        {"id": "pbi", "kind": "ext", "x": 925, "y": 340, "w": 245, "h": 140, "t": "Power BI", "k": "External system · BI reports", "d": "Sales reports on the pipeline tables."}
+      ],
+      "edges": [
+        {"from": "ocon", "to": "odoo", "l": "API", "both": true, "y": 245},
+        {"from": "hcon", "to": "hs", "l": "API", "both": true, "y": 410},
+        {"from": "wrk", "to": "ocon", "both": true, "y": 245},
+        {"from": "wrk", "to": "hcon", "both": true, "y": 410},
+        {"from": "wrk", "to": "adm", "y": 240},
+        {"p": [[306, 495], [306, 535], [772, 535], [772, 484]], "l": "loads (ELT) · every hour", "lp": [540, 535], "dashed": true},
+        {"from": "mon", "to": "adm", "l": "reads", "y": 240},
+        {"from": "pbi", "to": "sql", "l": "reads", "y": 410}
+      ]
+    },
+    "worker": {
+      "level": 3,
+      "crumb": "Sync worker",
+      "title": "Inside the sync worker · odoo_hubspot",
+      "intro": "Left: where the worker reads changes. Right: where it writes back. Odoo and HubSpot appear on both sides, with the objects per direction.",
+      "src": "Script of data app odoo_hubspot (framework v6 of the peliqan-sync skill), read on 2 Dec 2026.",
+      "bounds": [
+        {"x": 200, "y": 95, "w": 800, "h": 555, "l": "Sync worker odoo_hubspot"},
+        {"x": 450, "y": 465, "w": 530, "h": 165, "l": "Error handling and state", "tone": "sub"}
+      ],
+      "nodes": [
+        {"id": "reg", "kind": "component", "x": 230, "y": 495, "w": 200, "h": 120, "t": "Sync registry", "k": "Step · 5 syncs, in registry order", "d": "Customers, products, orders to HubSpot; companies and contacts to Odoo."},
+        {"id": "src", "kind": "component", "x": 230, "y": 130, "w": 200, "h": 320, "t": "1 Source", "k": "Step · reads changes", "d": "Only what changed since the bookmark (>=). Validates each record."},
+        {"id": "lk", "kind": "component", "x": 460, "y": 130, "w": 240, "h": 140, "t": "2 Lookup", "k": "Step · link row", "d": "Create or update? Looks up the record in the link table."},
+        {"id": "map", "kind": "component", "x": 460, "y": 300, "w": 240, "h": 130, "t": "3 Map + hash", "k": "Step · owned fields", "d": "Same hash as last time: skip."},
+        {"id": "wr", "kind": "component", "x": 730, "y": 130, "w": 240, "h": 140, "t": "4–5 Writeback + response", "k": "Step · one record per call", "d": "Insert or update, then checks for errors hidden in a 200."},
+        {"id": "lr", "kind": "component", "x": 730, "y": 300, "w": 240, "h": 130, "t": "6 Append link row", "k": "Step · status ok + hash", "d": "Append-only, never overwritten."},
+        {"id": "err", "kind": "component", "x": 730, "y": 495, "w": 235, "h": 120, "t": "Error and replay", "k": "Step · source_error / target_error", "d": "Rejected? Error row with the source record; dead after MAX_ATTEMPTS, replay once fixed."},
+        {"id": "bm", "kind": "component", "x": 465, "y": 495, "w": 230, "h": 120, "t": "Bookmark", "k": "Step · per sync, in app state", "d": "Moves past processed records only (>=)."},
+        {"id": "odoo", "kind": "ext", "x": 15, "y": 130, "w": 170, "h": 150, "t": "Odoo", "k": "External · source", "d": "Reads: partners, products, sales orders + lines."},
+        {"id": "hs", "kind": "ext", "x": 15, "y": 320, "w": 170, "h": 130, "t": "HubSpot", "k": "External · source", "d": "Reads: companies, contacts."},
+        {"id": "hs2", "kind": "ext", "x": 1045, "y": 110, "w": 150, "h": 160, "t": "HubSpot", "k": "External · target", "d": "Writes: companies, products, deals, line items + associations."},
+        {"id": "odoo2", "kind": "ext", "x": 1045, "y": 290, "w": 150, "h": 135, "t": "Odoo", "k": "External · target", "d": "Writes: new partners and their contact persons."},
+        {"id": "adm", "kind": "store", "x": 1045, "y": 480, "w": 150, "h": 145, "t": "Worker state", "k": "Data store · data warehouse", "d": "Link table (ok and error rows) and run log."}
+      ],
+      "edges": [
+        {"from": "odoo", "to": "src", "l": "reads", "y": 205},
+        {"from": "hs", "to": "src", "l": "reads", "y": 385},
+        {"from": "reg", "to": "src", "l": "per sync", "x": 330},
+        {"from": "src", "to": "lk", "y": 200},
+        {"from": "lk", "to": "map", "x": 580},
+        {"p": [[700, 365], [715, 365], [715, 200], [726, 200]]},
+        {"from": "wr", "to": "hs2", "l": "writes", "y": 190},
+        {"p": [[970, 245], [1022, 245], [1022, 357], [1041, 357]], "l": "writes", "lp": [1022, 281]},
+        {"from": "wr", "to": "lr", "x": 850},
+        {"p": [[970, 400], [1022, 400], [1022, 520], [1041, 520]], "l": "link row", "lp": [1022, 453]},
+        {"from": "err", "to": "adm", "l": "error row", "y": 575}
+      ]
+    }
+  }
+}

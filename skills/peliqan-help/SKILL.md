@@ -16,6 +16,7 @@ Show the overview below as-is. It needs no tool calls and no account access.
 | **peliqan-audit** | `/peliqan-audit` | **Audit.** Checks something that looks healthy (sync workers, dashboards) against the framework rules and its run history. Returns a scorecard and a fix list. | No, read-only |
 | **peliqan-support** | `/peliqan-support` | **Support.** Something is broken anywhere in your account (a sync, pipeline, data app, endpoint, table): finds the root cause from the logs and data and proposes a fix. | Only after your explicit go-ahead |
 | **peliqan-connection-health** | `/peliqan-connection-health` | **Health.** Checks whether every connection in your account, or in all your sub-accounts, is running and its data is right. Builds a health dashboard and proposes a fix per cause. | Only after your go-ahead (fixes, and the health-check app for sub-accounts) |
+| **peliqan-account-overview** | `/peliqan-account-overview` | **Overview.** Makes a click-through architecture overview of your account, as an HTML page and a PDF to mail, in three levels: Context, Overview and In depth. | No, read-only |
 | **peliqan-help** | `/peliqan-help` | This card. | No |
 
 Installed as the plugin (the recommended way), the commands carry the plugin name:
@@ -35,6 +36,8 @@ the right one:
 | "Run a health check on our sync worker" | peliqan-audit |
 | "Are all our connections running?" | peliqan-connection-health |
 | "Check the connections of all our sub-accounts" | peliqan-connection-health |
+| "Show me what runs in our Peliqan account" | peliqan-account-overview |
+| "Make a C4 model of our sync" | peliqan-account-overview |
 | "Orders stopped arriving in the ERP since Tuesday" | peliqan-support |
 | "Why are there dead-letter rows?" | peliqan-support |
 | "The pipeline failed last night" | peliqan-support |
@@ -51,6 +54,10 @@ the right one:
 Connections are checked with `peliqan-connection-health`: on request, or on a
 schedule with the health-check app for an account with sub-accounts. It runs
 the same process as a connection health check in `peliqan-support`.
+
+An architecture overview of the account is made with
+`peliqan-account-overview`, at any point: to explain a setup to colleagues,
+for a handover, or before changing something.
 
 ## Requirements
 

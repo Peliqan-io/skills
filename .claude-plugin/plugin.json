@@ -1,11 +1,11 @@
 {
   "name": "peliqan",
-  "version": "1.2.1",
-  "description": "Build, audit and support Peliqan syncs and dashboards with AI, and check the health of every connection, on the patterns the Peliqan team runs in production.",
+  "version": "1.3.0",
+  "description": "Build, audit and support Peliqan syncs and dashboards with AI, check the health of every connection, and make a click-through architecture overview of your account, on the patterns the Peliqan team runs in production.",
   "author": {
     "name": "Peliqan",
     "url": "https://peliqan.io"
   },
   "homepage": "https://github.com/Peliqan-io/skills",
-  "keywords": ["peliqan", "sync", "reverse-etl", "data-warehouse", "dashboards", "medallion", "power-bi"]
+  "keywords": ["peliqan", "sync", "reverse-etl", "data-warehouse", "dashboards", "medallion", "power-bi", "architecture", "c4-model"]
 }
