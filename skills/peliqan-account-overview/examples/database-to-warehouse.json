@@ -1,0 +1,206 @@
+{
+  "lang": "en",
+  "title": "Acme Outdoor: SQL Server to Snowflake, in three zoom levels",
+  "lede": "<strong>Example with an invented company.</strong> A nightly copy of an on-premises database into the data warehouse. Click a block marked <strong>Zoom in</strong> to see what is inside; the path below or your browser's back button takes you up again.",
+  "footer": "Acme Outdoor (invented example) · Peliqan account overview · December 2026",
+  "canvas": {"w": 1200, "h": 680},
+  "here": {"erp-copy": "a1", "erp-copy-large": "a2", "snowflake": "sf", "staging": "stg"},
+  "kind3": {
+    "erp-copy": "a data app in the Peliqan account",
+    "erp-copy-large": "a data app in the Peliqan account",
+    "snowflake": "the data warehouse, hosted by Acme Outdoor",
+    "staging": "the staging storage, hosted by Acme Outdoor"
+  },
+  "views": {
+    "context": {
+      "level": 1,
+      "title": "The account in its surroundings",
+      "intro": "Who and what the nightly copy touches, without looking at how it is built.",
+      "src": "Handover document of 20 Nov 2026 and the Peliqan account, read on 2 Dec 2026.",
+      "foot": "Snowflake and the S3 bucket are hosted by Acme Outdoor and act as the data warehouse of the Peliqan account.",
+      "bounds": [
+        {"x": 40, "y": 150, "w": 290, "h": 440, "l": "Sources", "tone": "src"},
+        {"x": 440, "y": 150, "w": 330, "h": 440, "l": "Peliqan account", "tone": "peliqan"},
+        {"x": 870, "y": 150, "w": 290, "h": 440, "l": "Consumers", "tone": "cons"}
+      ],
+      "nodes": [
+        {"id": "eng", "kind": "person", "x": 500, "y": 14, "w": 250, "h": 104, "t": "Data engineer", "k": "Person · Acme Outdoor IT", "d": "Sets the scope per table and follows the runs."},
+        {"id": "erp", "kind": "ext", "x": 60, "y": 315, "w": 250, "h": 130, "t": "SQL Server ACME_ERP", "k": "External system · on-premises ERP database", "d": "Production database. 212 tables in scope."},
+        {"id": "sys", "kind": "focus", "x": 460, "y": 290, "w": 290, "h": 180, "t": "Nightly database copy", "k": "Peliqan account · EU region", "d": "Copies ACME_ERP to Snowflake every night.", "zoom": "overview"},
+        {"id": "pbi", "kind": "ext", "x": 890, "y": 315, "w": 250, "h": 130, "t": "Power BI", "k": "External system · reporting", "d": "Reports on the copy in Snowflake."}
+      ],
+      "edges": [
+        {"from": "eng", "to": "sys", "l": "sets scope, checks logs", "x": 690, "lp": [690, 232]},
+        {"from": "erp", "to": "sys", "l": "reads over VPN"},
+        {"from": "pbi", "to": "sys", "l": "reads the copy"}
+      ]
+    },
+    "overview": {
+      "level": 2,
+      "title": "What runs in the account",
+      "intro": "Left: the source. Middle: the Peliqan account, with the gateway, two data apps and the data warehouse. Right: who uses the data. Click a data app, Snowflake or the bucket to look inside.",
+      "src": "Peliqan account (data apps, schedules), read on 2 Dec 2026. Table counts from the handover document of 20 Nov 2026.",
+      "bounds": [
+        {"x": 10, "y": 100, "w": 180, "h": 530, "l": "Sources", "tone": "src"},
+        {"x": 205, "y": 100, "w": 800, "h": 530, "l": "Peliqan account · EU region", "tone": "peliqan"},
+        {"x": 695, "y": 135, "w": 297, "h": 480, "l": "Data warehouse · hosted by Acme Outdoor", "tone": "sub"},
+        {"x": 1020, "y": 100, "w": 172, "h": 530, "l": "Consumers", "tone": "cons"}
+      ],
+      "nodes": [
+        {"id": "erp", "kind": "ext", "x": 22, "y": 300, "w": 156, "h": 130, "t": "SQL Server", "k": "External system · ACME_ERP", "d": "Production, on-premises."},
+        {"id": "gw", "kind": "container", "x": 220, "y": 300, "w": 150, "h": 130, "t": "acme-sql-gateway", "k": "VPN gateway · port 1433", "d": "Managed by Acme Outdoor IT."},
+        {"id": "a1", "kind": "container", "x": 405, "y": 150, "w": 235, "h": 165, "t": "erp_copy", "k": "Data app · Streamlit, daily at 02:00", "d": "208 tables: 194 in full, 14 incremental. Scope and logs in CONFIG.", "zoom": "erp-copy"},
+        {"id": "a2", "kind": "container", "x": 405, "y": 400, "w": 235, "h": 165, "t": "erp_copy_large", "k": "Data app · script, daily at 23:30", "d": "The 4 largest tables, loaded day by day.", "zoom": "erp-copy-large"},
+        {"id": "sf", "kind": "store", "x": 712, "y": 170, "w": 263, "h": 235, "t": "Snowflake ACME_DWH", "k": "Data store · 3 schemas", "d": "ERP (209 tables), ERP_FINANCE (3) and CONFIG (scope and logs).", "zoom": "snowflake"},
+        {"id": "stg", "kind": "store", "x": 712, "y": 445, "w": 263, "h": 150, "t": "S3 bucket", "k": "Data store · Parquet per run", "d": "<code>acme-peliqan-staging</code>", "zoom": "staging"},
+        {"id": "pbi", "kind": "ext", "x": 1031, "y": 222, "w": 150, "h": 135, "t": "Power BI", "k": "External system · BI reports", "d": "Reads schema ERP."}
+      ],
+      "edges": [
+        {"from": "erp", "to": "gw", "l": "SQL", "y": 365},
+        {"p": [[370, 345], [387, 345], [387, 232], [401, 232]]},
+        {"p": [[370, 385], [387, 385], [387, 482], [401, 482]]},
+        {"from": "a1", "to": "sf", "l": "CONFIG", "both": true, "y": 200},
+        {"p": [[640, 285], [668, 285], [668, 480], [708, 480]], "l": "Parquet", "lp": [668, 380]},
+        {"from": "a2", "to": "stg", "l": "Parquet", "y": 545},
+        {"from": "stg", "to": "sf", "l": "COPY INTO", "x": 800},
+        {"from": "pbi", "to": "sf", "l": "reads", "y": 290}
+      ]
+    },
+    "erp-copy": {
+      "level": 3,
+      "crumb": "erp_copy",
+      "title": "Inside data app erp_copy",
+      "intro": "A Streamlit app for the scope and the logs, plus a scheduled run at 02:00 that walks through all 208 tables.",
+      "src": "Script of data app erp_copy, read on 2 Dec 2026.",
+      "bounds": [
+        {"x": 200, "y": 95, "w": 800, "h": 555, "l": "erp_copy"}
+      ],
+      "nodes": [
+        {"id": "eng", "kind": "person", "x": 20, "y": 140, "w": 160, "h": 100, "t": "Data engineer", "k": "Person"},
+        {"id": "erp", "kind": "ext", "x": 20, "y": 480, "w": 160, "h": 100, "t": "SQL Server", "k": "External · via the gateway"},
+        {"id": "cfg", "kind": "store", "x": 1030, "y": 140, "w": 150, "h": 100, "t": "CONFIG", "k": "Snowflake schema", "zoom": "snowflake"},
+        {"id": "stg", "kind": "store", "x": 1030, "y": 310, "w": 150, "h": 100, "t": "S3 bucket", "k": "Staging", "zoom": "staging"},
+        {"id": "tgt", "kind": "store", "x": 1030, "y": 470, "w": 150, "h": 110, "t": "ERP, ERP_FINANCE", "k": "Snowflake schemas", "zoom": "snowflake"},
+        {"id": "ui", "kind": "component", "x": 230, "y": 140, "w": 190, "h": 100, "t": "Streamlit screen", "k": "Screen · tabs Sync and Logs", "d": "Set the scope per table, read the logs."},
+        {"id": "scope", "kind": "component", "x": 460, "y": 140, "w": 220, "h": 100, "t": "Scope per table", "k": "Table · SYNC_TABLE_SCOPE", "d": "Sync type, key, excluded columns, bookmark."},
+        {"id": "log", "kind": "component", "x": 720, "y": 140, "w": 250, "h": 100, "t": "Log", "k": "Table · SYNC_LOGS", "d": "One row per table per run, kept for 180 days."},
+        {"id": "run", "kind": "component", "x": 230, "y": 300, "w": 160, "h": 145, "t": "Run pipeline", "k": "Step · scheduled 02:00", "d": "Walks through the tables in scope. On the 1st of the month: all in full."},
+        {"id": "chg", "kind": "component", "x": 410, "y": 300, "w": 170, "h": 145, "t": "Change check", "k": "Step · MAX(modified_at)", "d": "Skips unchanged tables. Incremental: rows after the bookmark."},
+        {"id": "rd", "kind": "component", "x": 600, "y": 300, "w": 170, "h": 145, "t": "SQL Server reader", "k": "Step · pyodbc, Arrow", "d": "50,000 rows per batch. Excluded columns are never fetched."},
+        {"id": "wr", "kind": "component", "x": 790, "y": 300, "w": 180, "h": 145, "t": "Parquet and upload", "k": "Step · snappy, ±200 MB", "d": "Writes and uploads in a background thread."},
+        {"id": "cl", "kind": "component", "x": 410, "y": 475, "w": 170, "h": 110, "t": "Clean up", "k": "Step", "d": "Deletes the run's files in S3 after the load."},
+        {"id": "ld", "kind": "component", "x": 790, "y": 475, "w": 180, "h": 125, "t": "Snowflake loader", "k": "Step · one COPY INTO per table", "d": "Replaces the table, or loads into staging and runs MERGE."}
+      ],
+      "edges": [
+        {"p": [[180, 190], [226, 190]]},
+        {"p": [[420, 190], [456, 190]], "l": "edits", "lp": [438, 178]},
+        {"p": [[570, 140], [570, 118], [1105, 118], [1105, 136]], "l": "stored in CONFIG", "lp": [840, 118]},
+        {"p": [[970, 190], [1026, 190]]},
+        {"p": [[310, 300], [310, 268], [570, 268], [570, 244]], "l": "reads", "lp": [440, 268]},
+        {"p": [[390, 360], [406, 360]]},
+        {"p": [[580, 360], [596, 360]]},
+        {"p": [[770, 360], [786, 360]]},
+        {"p": [[100, 580], [100, 622], [685, 622], [685, 449]], "l": "rows, through the gateway", "lp": [380, 622]},
+        {"p": [[970, 360], [1026, 360]], "l": "Parquet", "lp": [1000, 348]},
+        {"p": [[880, 445], [880, 471]]},
+        {"p": [[970, 530], [1026, 530]], "l": "load", "lp": [1000, 518]}
+      ]
+    },
+    "erp-copy-large": {
+      "level": 3,
+      "crumb": "erp_copy_large",
+      "title": "Inside data app erp_copy_large",
+      "intro": "A script without a screen, scheduled at 23:30, for the 4 largest tables. Each table has its own load pattern.",
+      "src": "Script and schedule of data app erp_copy_large, read on 2 Dec 2026.",
+      "note": "Note: the handover document says this app runs at 22:00. The schedule in the account is 23:30, and that is what is shown here.",
+      "bounds": [
+        {"x": 200, "y": 95, "w": 800, "h": 550, "l": "erp_copy_large"}
+      ],
+      "nodes": [
+        {"id": "erp", "kind": "ext", "x": 20, "y": 300, "w": 160, "h": 120, "t": "SQL Server", "k": "External · via the gateway"},
+        {"id": "stg", "kind": "store", "x": 1030, "y": 120, "w": 150, "h": 110, "t": "S3 bucket", "k": "Staging", "zoom": "staging"},
+        {"id": "tgt", "kind": "store", "x": 1030, "y": 400, "w": 150, "h": 120, "t": "ERP", "k": "Snowflake schema", "zoom": "snowflake"},
+        {"id": "cfg", "kind": "component", "x": 230, "y": 130, "w": 230, "h": 110, "t": "Table settings", "k": "Settings · TABLES in the script", "d": "4 tables, each with a load pattern. Changes are made in the code."},
+        {"id": "run", "kind": "component", "x": 490, "y": 130, "w": 230, "h": 110, "t": "Run per table", "k": "Step · scheduled 23:30", "d": "Each table runs on its own: an error in one does not stop the others."},
+        {"id": "log", "kind": "component", "x": 750, "y": 130, "w": 220, "h": 110, "t": "Run log", "k": "Log · Peliqan run log", "d": "Everything goes to the log of the run; there is no screen."},
+        {"id": "rd", "kind": "component", "x": 230, "y": 300, "w": 180, "h": 120, "t": "SQL Server reader", "k": "Step · pyodbc, Arrow", "d": "50,000 rows per batch."},
+        {"id": "wr", "kind": "component", "x": 440, "y": 300, "w": 190, "h": 120, "t": "Parquet and upload", "k": "Step · snappy, ±200 MB", "d": "Uploads to S3 in a background thread."},
+        {"id": "day", "kind": "component", "x": 700, "y": 290, "w": 270, "h": 150, "t": "Pattern REPLACE_DAYS", "k": "Step · 3 tables", "d": "Every night yesterday, and any missed days, are replaced: DELETE + INSERT in one transaction."},
+        {"id": "full", "kind": "component", "x": 700, "y": 460, "w": 270, "h": 150, "t": "Pattern FULL_ON_CHANGE", "k": "Step · PRICE_HISTORY", "d": "Replaced in full when the row count or MAX(modified_at) changed, otherwise skipped."},
+        {"id": "cl", "kind": "component", "x": 230, "y": 470, "w": 180, "h": 110, "t": "Clean up", "k": "Step", "d": "Deletes the run's files in S3."}
+      ],
+      "edges": [
+        {"p": [[460, 185], [486, 185]]},
+        {"p": [[720, 185], [746, 185]]},
+        {"p": [[540, 240], [540, 265], [320, 265], [320, 296]], "l": "per table", "lp": [430, 265]},
+        {"p": [[180, 360], [226, 360]], "l": "rows", "lp": [203, 348]},
+        {"p": [[410, 360], [436, 360]]},
+        {"p": [[600, 300], [600, 262], [1105, 262], [1105, 234]], "l": "Parquet", "lp": [860, 262]},
+        {"p": [[630, 365], [696, 365]], "l": "loads", "lp": [663, 353]},
+        {"p": [[630, 395], [665, 395], [665, 535], [696, 535]]},
+        {"p": [[970, 365], [1000, 365], [1000, 430], [1026, 430]]},
+        {"p": [[970, 535], [1000, 535], [1000, 490], [1026, 490]]}
+      ]
+    },
+    "snowflake": {
+      "level": 3,
+      "crumb": "Snowflake",
+      "title": "Inside Snowflake ACME_DWH",
+      "intro": "The three schemas and their tables. Click a data app on the left to see how it fills the tables.",
+      "src": "Scripts of erp_copy and erp_copy_large, read on 2 Dec 2026. Table counts from the handover document of 20 Nov 2026.",
+      "foot": "Never copied: PASSWORD_HASH, API_TOKEN, IBAN.",
+      "bounds": [
+        {"x": 200, "y": 95, "w": 800, "h": 560, "l": "Snowflake · ACME_DWH"},
+        {"x": 220, "y": 125, "w": 450, "h": 515, "l": "ERP · 209 tables", "tone": "sub"},
+        {"x": 690, "y": 125, "w": 290, "h": 230, "l": "ERP_FINANCE · 3 tables", "tone": "sub"},
+        {"x": 690, "y": 370, "w": 290, "h": 270, "l": "CONFIG", "tone": "sub"}
+      ],
+      "nodes": [
+        {"id": "a2", "kind": "container", "x": 20, "y": 170, "w": 160, "h": 130, "t": "erp_copy_large", "k": "Data app · 23:30", "d": "The 4 large tables.", "zoom": "erp-copy-large"},
+        {"id": "a1", "kind": "container", "x": 20, "y": 420, "w": 160, "h": 130, "t": "erp_copy", "k": "Data app · 02:00", "d": "All other tables.", "zoom": "erp-copy"},
+        {"id": "t1", "kind": "table", "x": 240, "y": 160, "w": 410, "h": 62, "t": "ORDER_LINES", "k": "Clustered by ORDER_DATE, STORE_ID"},
+        {"id": "t2", "kind": "table", "x": 240, "y": 232, "w": 200, "h": 62, "t": "STOCK_MOVEMENTS", "k": "Clustered by MOVE_DATE"},
+        {"id": "t3", "kind": "table", "x": 450, "y": 232, "w": 200, "h": 62, "t": "INVOICE_LINES", "k": "Clustered by INVOICE_DATE"},
+        {"id": "t4", "kind": "table", "x": 240, "y": 304, "w": 410, "h": 62, "t": "PRICE_HISTORY", "k": "Replaced in full when it changed"},
+        {"id": "t6", "kind": "table", "x": 240, "y": 385, "w": 410, "h": 110, "t": "205 other tables", "k": "Through erp_copy", "d": "Replaced or updated according to their sync type. Some columns of CUSTOMERS and USERS are left out."},
+        {"id": "t7", "kind": "table", "x": 240, "y": 510, "w": 410, "h": 110, "t": "STG_<run>", "k": "Temporary staging tables", "d": "Exist only during a load with MERGE or a day replace, and are dropped afterwards."},
+        {"id": "f1", "kind": "table", "x": 705, "y": 160, "w": 130, "h": 84, "t": "BUDGETS", "k": "Without 1 column"},
+        {"id": "f2", "kind": "table", "x": 845, "y": 160, "w": 120, "h": 84, "t": "COST_CENTERS"},
+        {"id": "f3", "kind": "table", "x": 705, "y": 256, "w": 260, "h": 84, "t": "LEDGER_ENTRIES"},
+        {"id": "c1", "kind": "table", "x": 705, "y": 405, "w": 260, "h": 105, "t": "SYNC_TABLE_SCOPE", "k": "Settings per table", "d": "Sync type, key, bookmark, excluded columns."},
+        {"id": "c2", "kind": "table", "x": 705, "y": 522, "w": 260, "h": 105, "t": "SYNC_LOGS", "k": "One row per table per run", "d": "Kept for 180 days."},
+        {"id": "stg", "kind": "store", "x": 1030, "y": 290, "w": 150, "h": 110, "t": "S3 bucket", "k": "Source of the loads", "zoom": "staging"}
+      ],
+      "edges": [
+        {"p": [[180, 235], [216, 235]]},
+        {"p": [[180, 485], [216, 485]]},
+        {"p": [[1030, 345], [1004, 345]]}
+      ]
+    },
+    "staging": {
+      "level": 3,
+      "crumb": "S3 bucket",
+      "title": "Inside the S3 bucket",
+      "intro": "The bucket is staging only: each run writes Parquet files to it, Snowflake loads them, and then they are deleted.",
+      "src": "Scripts of erp_copy and erp_copy_large, read on 2 Dec 2026.",
+      "bounds": [
+        {"x": 200, "y": 95, "w": 800, "h": 480, "l": "acme-peliqan-staging"}
+      ],
+      "nodes": [
+        {"id": "a2", "kind": "container", "x": 20, "y": 140, "w": 160, "h": 110, "t": "erp_copy_large", "k": "Data app", "zoom": "erp-copy-large"},
+        {"id": "a1", "kind": "container", "x": 20, "y": 380, "w": 160, "h": 110, "t": "erp_copy", "k": "Data app", "zoom": "erp-copy"},
+        {"id": "sf", "kind": "store", "x": 1030, "y": 270, "w": 150, "h": 120, "t": "Snowflake ACME_DWH", "k": "Data store", "zoom": "snowflake"},
+        {"id": "pre", "kind": "component", "x": 240, "y": 140, "w": 700, "h": 90, "t": "erp_copy/<table>/<run id>/", "k": "Folder per table per run", "d": "Files of different tables and runs never get mixed up."},
+        {"id": "pq", "kind": "component", "x": 240, "y": 275, "w": 330, "h": 120, "t": "Parquet files", "k": "snappy · ±200 MB per file", "d": "Row groups of 50,000 rows; uploaded in parts of 8 MB."},
+        {"id": "lj", "kind": "component", "x": 610, "y": 275, "w": 330, "h": 120, "t": "COPY INTO", "k": "Per table per run", "d": "Reads the files of the run from the external stage and loads them into Snowflake."},
+        {"id": "cl", "kind": "component", "x": 240, "y": 440, "w": 700, "h": 100, "t": "Clean up after the load", "k": "Both data apps", "d": "The files of the run are deleted once the load has succeeded."}
+      ],
+      "edges": [
+        {"p": [[180, 215], [210, 215], [210, 315], [236, 315]], "l": "writes", "lp": [210, 262]},
+        {"p": [[180, 435], [210, 435], [210, 355], [236, 355]], "l": "writes", "lp": [210, 408]},
+        {"p": [[570, 335], [606, 335]]},
+        {"p": [[940, 330], [1026, 330]], "l": "loads into", "lp": [985, 318]}
+      ]
+    }
+  }
+}

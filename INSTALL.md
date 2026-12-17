@@ -28,7 +28,7 @@ For Microsoft Copilot, see [Microsoft Copilot (Microsoft 365)](#microsoft-copilo
 
 Copilot reads the same plugin as Claude: the manifest in `.claude-plugin/`, the skills in `skills/` and the MCP server in `.mcp.json`. Nothing extra to set up.
 
-The plugin bundles every skill and the Peliqan MCP server. In Claude Code its commands carry the plugin name: `/peliqan:peliqan-sync`, `/peliqan:peliqan-dashboard`, `/peliqan:peliqan-audit`, `/peliqan:peliqan-support`, `/peliqan:peliqan-connection-health` and `/peliqan:peliqan-help`.
+The plugin bundles every skill and the Peliqan MCP server. In Claude Code its commands carry the plugin name: `/peliqan:peliqan-sync`, `/peliqan:peliqan-dashboard`, `/peliqan:peliqan-audit`, `/peliqan:peliqan-support`, `/peliqan:peliqan-connection-health`, `/peliqan:peliqan-account-overview` and `/peliqan:peliqan-help`.
 
 ## Claude Code without the plugin
 
@@ -75,6 +75,7 @@ What to keep in mind:
 - **Use the agent, not plain Copilot Chat.** The skill and the MCP server only exist in the agent you added them to.
 - **No slash commands.** Describe what you want; the agent picks the right part of the skill.
 - **Scripts run in a sandbox** without network or extra packages. A check that can't run there (such as the sync worker's DuckDB test) is reported as not run, never as passed. For building sync workers, Claude Code or GitHub Copilot is the better fit.
+- **The account overview comes as an HTML page only.** Its PDF and the visual check of the layout need a browser, which the sandbox doesn't have. The agent says so instead of promising a PDF.
 - **Your Microsoft 365 admin** may need to allow Copilot Studio authors and custom connectors; see the troubleshooting part of the help docs.
 
 ## Check that it works
